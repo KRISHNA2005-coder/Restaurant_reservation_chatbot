@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Spice Garden{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4">Welcome, {{ user.username }}!</h1>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-star-fill"></i> Loyalty Points</h5>
+                    <h2 class="mb-0">{{ user.loyalty_points }}</h2>
+                    <a href="{{ url_for('loyalty') }}" class="text-white">View Rewards →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-calendar-check"></i> Active Reservations</h5>
+                    <h2 class="mb-0">{{ reservations|length }}</h2>
+                    <a href="{{ url_for('my_reservations') }}" class="text-white">View All →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-chat-dots"></i> Need Help?</h5>
+                    <p class="mb-0">Chat with our AI assistant</p>
+                    <a href="{{ url_for('chatbot_page') }}" class="text-white">Start Chat →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Reservations</h5>
+                    <a href="{{ url_for('reservation') }}" class="btn btn-primary btn-sm">Book New Table</a>
+                </div>
+                <div class="card-body">
+                    {% if reservations %}
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Party Size</th>
+                                        <th>Seating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for res in reservations %}
+                                    <tr>
+                                        <td><code>{{ res.reservation_id }}</code></td>
+                                        <td>{{ res.date }}</td>
+                                        <td>{{ res.time }}</td>
+                                        <td>{{ res.party_size }}</td>
+                                        <td><span class="badge bg-secondary">{{ res.preference.title() }}</span></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-4">No reservations yet. <a href="{{ url_for('reservation') }}">Book your first table!</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{{ url_for('reservation') }}" class="btn btn-primary w-100 mb-2">
+                        <i class="bi bi-calendar-plus"></i> Book Table
+                    </a>
+                    <a href="{{ url_for('menu') }}" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="bi bi-menu-button-wide"></i> View Menu
+                    </a>
+                    <a href="{{ url_for('chatbot_page') }}" class="btn btn-outline-info w-100 mb-2">
+                        <i class="bi bi-chat-dots"></i> Chatbot
+                    </a>
+                    <a href="{{ url_for('loyalty') }}" class="btn btn-outline-warning w-100">
+                        <i class="bi bi-star"></i> Loyalty Points
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Spice Garden{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-center mb-5">Our Menu</h1>
+    
+    <!-- Category Filter -->
+    <div class="mb-4">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('menu', category='all') }}" 
+               class="btn btn-outline-primary {% if current_category == 'all' %}active{% endif %}">
+                All Items
+            </a>
+            {% for cat in categories %}
+            <a href="{{ url_for('menu', category=cat) }}" 
+               class="btn btn-outline-primary {% if current_category == cat %}active{% endif %}">
+                {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Dietary Filter -->
+    <div class="mb-4">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('menu', category=current_category, filter='') }}" 
+               class="btn btn-sm btn-outline-secondary {% if not current_filter %}active{% endif %}">All</a>
+            <a href="{{ url_for('menu', category=current_category, filter='vegetarian') }}" 
+               class="btn btn-sm btn-outline-success {% if current_filter == 'vegetarian' %}active{% endif %}">Vegetarian</a>
+            <a href="{{ url_for('menu', category=current_category, filter='vegan') }}" 
+               class="btn btn-sm btn-outline-success {% if current_filter == 'vegan' %}active{% endif %}">Vegan</a>
+            <a href="{{ url_for('menu', category=current_category, filter='gluten-free') }}" 
+               class="btn btn-sm btn-outline-info {% if current_filter == 'gluten-free' %}active{% endif %}">Gluten-Free</a>
+        </div>
+    </div>
+    
+    <!-- Menu Items by Category -->
+    {% for category, items in menu_by_category.items() %}
+    <div class="mb-5">
+        <h2 class="border-bottom pb-2 mb-4">{{ category }}</h2>
+        <div class="row g-4">
+            {% for item in items %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm menu-item-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ item.name }}</h5>
+                            <span class="badge bg-primary">${{ "%.2f"|format(item.price) }}</span>
+                        </div>
+                        <p class="card-text text-muted">{{ item.description }}</p>
+                        {% if item.tags %}
+                        <div class="mt-2">
+                            {% for tag in item.tags.split(',') %}
+                                {% if tag.strip() == 'vegetarian' %}
+                                    <span class="badge bg-success">Vegetarian</span>
+                                {% elif tag.strip() == 'vegan' %}
+                                    <span class="badge bg-success">Vegan</span>
+                                {% elif tag.strip() == 'gluten-free' %}
+                                    <span class="badge bg-info">Gluten-Free</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+    
+    {% if not menu_by_category %}
+    <div class="text-center py-5">
+        <p class="text-muted">No items found in this category.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

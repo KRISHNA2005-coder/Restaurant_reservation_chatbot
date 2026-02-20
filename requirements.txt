@@ -1,0 +1,30 @@
+# Web Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Authentication & Security
+Flask-Login==0.6.3
+bcrypt==4.1.1
+
+# Database (SQLite is built-in, but we'll use SQLAlchemy for better structure)
+Flask-SQLAlchemy==3.1.1
+
+# Form Handling & Validation
+WTForms==3.1.1
+Flask-WTF==1.2.1
+email-validator==2.1.0
+
+# Session Management (comes with Flask, but explicit)
+Flask-Session==0.5.0
+
+# Date/Time utilities (if needed beyond datetime)
+python-dateutil==2.8.2
+
+# Environment variables (for configuration)
+python-dotenv==1.0.0
+
+# CORS (if needed for API calls)
+Flask-CORS==4.0.0
+
+# Development Server (optional, Flask has built-in)
+# gunicorn==21.2.0  # Uncomment for production deployment

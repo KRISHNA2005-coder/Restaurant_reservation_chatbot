@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Book Table - Spice Garden{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-calendar-plus"></i> Book a Table</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="{{ url_for('reservation') }}">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.date.label(class="form-label fw-bold") }}
+                            {{ form.date(class="form-control form-control-lg", type="date", min=min_date) }}
+                            {% if form.date.errors %}
+                                <div class="text-danger small">{{ form.date.errors[0] }}</div>
+                            {% endif %}
+                            <small class="text-muted">Select your preferred date</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.time.label(class="form-label fw-bold") }}
+                            {{ form.time(class="form-select form-select-lg") }}
+                            {% if form.time.errors %}
+                                <div class="text-danger small">{{ form.time.errors[0] }}</div>
+                            {% endif %}
+                            <small class="text-muted">Available time slots (11:00 AM - 10:00 PM)</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.party_size.label(class="form-label fw-bold") }}
+                            {{ form.party_size(class="form-control form-control-lg", type="number", min="1", max="20") }}
+                            {% if form.party_size.errors %}
+                                <div class="text-danger small">{{ form.party_size.errors[0] }}</div>
+                            {% endif %}
+                            <small class="text-muted">Number of guests (1-20)</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.preference.label(class="form-label fw-bold") }}
+                            {{ form.preference(class="form-select form-select-lg") }}
+                            {% if form.preference.errors %}
+                                <div class="text-danger small">{{ form.preference.errors[0] }}</div>
+                            {% endif %}
+                            <small class="text-muted">Choose your seating preference</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-check-circle"></i> Confirm Reservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.querySelector('input[type="date"]');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+});
+</script>
+{% endblock %}
