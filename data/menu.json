@@ -1,0 +1,100 @@
+{
+  "categories": {
+    "appetizers": [0, 1, 2],
+    "mains": [3, 4, 5, 6, 7],
+    "desserts": [8, 9, 10],
+    "drinks": [11, 12, 13, 14]
+  },
+  "items": [
+    {
+      "n": "Samosas",
+      "p": 8,
+      "d": "Crispy fried pastries filled with spiced potatoes and peas",
+      "tags": ["vegetarian"]
+    },
+    {
+      "n": "Paneer Tikka",
+      "p": 12,
+      "d": "Grilled cottage cheese cubes marinated in yogurt and spices",
+      "tags": ["vegetarian"]
+    },
+    {
+      "n": "Chicken 65",
+      "p": 14,
+      "d": "Spicy deep-fried chicken pieces with curry leaves",
+      "tags": []
+    },
+    {
+      "n": "Butter Chicken",
+      "p": 22,
+      "d": "Creamy tomato-based curry with tender chicken pieces",
+      "tags": []
+    },
+    {
+      "n": "Lamb Biryani",
+      "p": 28,
+      "d": "Fragrant basmati rice cooked with spiced lamb and herbs",
+      "tags": []
+    },
+    {
+      "n": "Dal Makhani",
+      "p": 16,
+      "d": "Creamy black lentils cooked with butter and spices",
+      "tags": ["vegetarian", "vegan"]
+    },
+    {
+      "n": "Palak Paneer",
+      "p": 18,
+      "d": "Spinach curry with fresh cottage cheese cubes",
+      "tags": ["vegetarian"]
+    },
+    {
+      "n": "Chicken Tikka Masala",
+      "p": 24,
+      "d": "Grilled chicken in rich tomato and cream sauce",
+      "tags": []
+    },
+    {
+      "n": "Gulab Jamun",
+      "p": 7,
+      "d": "Sweet milk dumplings soaked in rose-flavored syrup",
+      "tags": ["vegetarian"]
+    },
+    {
+      "n": "Kheer",
+      "p": 8,
+      "d": "Traditional rice pudding with cardamom and nuts",
+      "tags": ["vegetarian", "gluten-free"]
+    },
+    {
+      "n": "Rasmalai",
+      "p": 9,
+      "d": "Soft cheese patties in sweetened milk",
+      "tags": ["vegetarian", "gluten-free"]
+    },
+    {
+      "n": "Mango Lassi",
+      "p": 6,
+      "d": "Sweet yogurt drink with mango pulp",
+      "tags": ["vegetarian", "gluten-free"]
+    },
+    {
+      "n": "Masala Chai",
+      "p": 4,
+      "d": "Spiced tea with milk, cardamom, and ginger",
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    },
+    {
+      "n": "Fresh Lime Soda",
+      "p": 5,
+      "d": "Refreshing lime soda with salt and spices",
+      "tags": ["vegetarian", "vegan", "gluten-free"]
+    },
+    {
+      "n": "Thandai",
+      "p": 7,
+      "d": "Traditional spiced milk drink with almonds and rose petals",
+      "tags": ["vegetarian", "gluten-free"]
+    }
+  ]
+}
